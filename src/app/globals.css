@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #ffffff;
+  --color-mist: #f5f5f3;
+  --color-ink: #171717;
+  --color-muted: #6e6e6e; /* darkened from SRS #737373: 4.34:1 on mist -> 4.67:1 (QA) */
+  --color-brass: #b08d57;
+  --color-brass-dark: #85663a;
+  --color-line: #e5e5e5;
+  --color-night: #171717;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-body: var(--font-inter), Inter, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background-color: #ffffff;
+  color: #171717;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+section[id], div[id] { scroll-margin-top: 5.5rem; }
+:focus-visible { outline: 2px solid #85663a; outline-offset: 3px; border-radius: 2px; }
+::selection { background-color: #b08d57; color: #ffffff; }
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-rise { animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-rise-1 { animation-delay: 0.12s; }
+.hero-rise-2 { animation-delay: 0.24s; }
+.hero-rise-3 { animation-delay: 0.38s; }
+
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-rise { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
