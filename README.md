@@ -19,3 +19,20 @@ npm run build  # production build
 
 Set `NEXT_PUBLIC_SITE_URL` to the deployed origin so Open Graph images use the
 production domain.
+
+## Screenshots
+
+Real screens from the running site (live: https://estate-and-co-mu.vercel.app):
+
+![Home](docs/screenshots/home.svg)
+
+*Homepage with featured listings.*
+
+![Listing detail](docs/screenshots/listing-detail.svg)
+
+*Property detail page.*
+
+![Mobile](docs/screenshots/mobile.svg)
+
+*Mobile view.*
+
